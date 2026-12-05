@@ -1,7 +1,30 @@
+# Python environment
 venv/
 .venv/
+
+# Python cache
 __pycache__/
 *.pyc
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Environment variables
 .env
+
+# Dataset files
+data/
+
+# Model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+
+# Training caches
+.cache/
+runs/
+wandb/
+
+# OS files
 .DS_Store
