@@ -31,27 +31,78 @@ class NeuralLanguageModel(LanguageModel):
         self.device = device
         self.context_size = context_size
 
+        # Input vocabulary size
         self.vocab_size = len(vocab)
 
+        # Output vocabulary size
+        self.output_vocab_size = getattr(
+            model,
+            "output_vocab_size",
+            model.vocab_size
+        )
+
         self.pad_id = vocab["<pad>"]
-        self.unk_id = vocab["<unk>"]
+
+        # Support both actual and toy vocabularies
+        if "<UNK>" in vocab:
+            self.unk_token = "<UNK>"
+
+        elif "<unk>" in vocab:
+            self.unk_token = "<unk>"
+
+        else:
+            raise ValueError(
+                "Vocabulary does not contain an unknown token."
+            )
+
+        self.unk_id = vocab[self.unk_token]
+
         self.sos_id = vocab["<s>"]
         self.eos_id = vocab["</s>"]
 
+        # Validate model type
         if model_type not in ["ffnn", "rnn", "lstm"]:
             raise ValueError(
                 f"Unsupported model type: {model_type}"
             )
 
+        # Validate vocabulary IDs
         if set(vocab.values()) != set(range(len(vocab))):
             raise ValueError(
                 "Vocabulary IDs must be contiguous."
             )
 
+        # Validate input vocabulary size
         if model.vocab_size != len(vocab):
             raise ValueError(
                 "Model and vocabulary sizes do not match."
             )
+
+        # Validate output vocabulary size
+        if self.output_vocab_size not in {
+            self.vocab_size,
+            self.vocab_size - 1
+        }:
+            raise ValueError(
+                "Invalid output vocabulary size."
+            )
+
+        # If one output class is removed,
+        # it must be the final padding token
+        if self.output_vocab_size < self.vocab_size:
+
+            if self.pad_id != self.output_vocab_size:
+                raise ValueError(
+                    "Excluded output token must be padding."
+                )
+
+        # Validate FFNN context size
+        if model_type == "ffnn":
+
+            if model.context_size != context_size:
+                raise ValueError(
+                    "Model and wrapper context sizes do not match."
+                )
 
     # ==========================================
     # Vocabulary encoding
@@ -71,7 +122,7 @@ class NeuralLanguageModel(LanguageModel):
     def decode(self, token_ids):
 
         return [
-            self.id_to_word.get(idx, "<unk>")
+            self.id_to_word.get(idx, self.unk_token)
             for idx in token_ids
         ]
 
@@ -117,9 +168,7 @@ class NeuralLanguageModel(LanguageModel):
                     device=self.device
                 )
 
-                logits = self.model(inputs)
-
-                return logits[0]
+                logits = self.model(inputs)[0]
 
             else:
 
@@ -129,10 +178,40 @@ class NeuralLanguageModel(LanguageModel):
                     device=self.device
                 )
 
-                logits, _ = self.model(inputs)
+                # Process the complete context
+                embedded = self.model.embedding(inputs)
 
-                # Prediction at the final timestep
-                return logits[0, -1, :]
+                if self.model_type == "rnn":
+
+                    output, _ = self.model.rnn(
+                        embedded
+                    )
+
+                else:
+
+                    output, _ = self.model.lstm(
+                        embedded
+                    )
+
+                # Only the final timestep is needed
+                final_output = output[:, -1, :]
+
+                final_output = self.model.dropout(
+                    final_output
+                )
+
+                # Project only the final timestep
+                logits = self.model.fc(
+                    final_output
+                )[0]
+
+        # Validate output dimensions
+        if logits.size(-1) != self.output_vocab_size:
+            raise RuntimeError(
+                "Unexpected output vocabulary size."
+            )
+
+        return logits
 
     # ==========================================
     # Next-word probability distribution
@@ -149,6 +228,7 @@ class NeuralLanguageModel(LanguageModel):
 
         probabilities = probabilities.cpu().tolist()
 
+        # Only actual output classes are included
         return {
             self.id_to_word[idx]: probability
             for idx, probability in enumerate(
@@ -179,6 +259,13 @@ class NeuralLanguageModel(LanguageModel):
                 target,
                 self.unk_id
             )
+
+            # Padding is not a valid prediction target
+            # when excluded from the output vocabulary
+            if target_id >= self.output_vocab_size:
+                raise ValueError(
+                    "Padding cannot be used as a prediction target."
+                )
 
             logits = self._next_token_logits(
                 context
@@ -212,6 +299,11 @@ class NeuralLanguageModel(LanguageModel):
                 "Temperature must be finite and positive."
             )
 
+        if max_new_tokens < 0:
+            raise ValueError(
+                "max_new_tokens cannot be negative."
+            )
+
         if prompt is None:
 
             tokens = ["<s>"]
@@ -243,9 +335,18 @@ class NeuralLanguageModel(LanguageModel):
             ).clone()
 
             # Prevent unwanted special tokens
-            logits[self.pad_id] = float("-inf")
-            logits[self.sos_id] = float("-inf")
-            logits[self.unk_id] = float("-inf")
+            blocked_ids = [
+                self.pad_id,
+                self.sos_id,
+                self.unk_id
+            ]
+
+            for token_id in blocked_ids:
+
+                # Only mask IDs that exist in the output
+                if 0 <= token_id < logits.size(-1):
+
+                    logits[token_id] = float("-inf")
 
             # Apply temperature
             scaled_logits = logits / temperature

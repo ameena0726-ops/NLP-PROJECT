@@ -5,6 +5,8 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 from torch.optim import Adam
+
+
 # ==========================================
 # Utility functions
 # ==========================================
@@ -44,7 +46,34 @@ def get_logits(model, inputs, model_type):
         raise ValueError(
             f"Unsupported model type: {model_type}"
         )
-    # ==========================================
+
+
+# ==========================================
+# Validate loss configuration
+# ==========================================
+
+def validate_criterion(criterion, pad_id):
+
+    if not isinstance(criterion, nn.CrossEntropyLoss):
+
+        raise ValueError(
+            "Criterion must be CrossEntropyLoss."
+        )
+
+    if criterion.ignore_index != pad_id:
+
+        raise ValueError(
+            "Criterion ignore_index must match pad_id."
+        )
+
+    if criterion.reduction != "sum":
+
+        raise ValueError(
+            "Criterion reduction must be 'sum'."
+        )
+
+
+# ==========================================
 # Train one epoch
 # ==========================================
 
@@ -59,6 +88,8 @@ def train_one_epoch(
     grad_clip=1.0
 ):
 
+    validate_criterion(criterion, pad_id)
+
     model.train()
 
     total_loss = 0.0
@@ -69,7 +100,20 @@ def train_one_epoch(
         inputs = inputs.to(device)
         targets = targets.to(device)
 
-        optimizer.zero_grad()
+        # Flatten target tokens
+        flat_targets = targets.reshape(-1)
+
+        # Count non-padding targets
+        valid_tokens = (
+            flat_targets != pad_id
+        ).sum().item()
+
+        # Skip batches without valid targets
+        if valid_tokens == 0:
+            continue
+
+        # Reset gradients efficiently
+        optimizer.zero_grad(set_to_none=True)
 
         # Forward propagation
         logits = get_logits(
@@ -78,24 +122,16 @@ def train_one_epoch(
             model_type
         )
 
-        # Flatten predictions and targets
+        # Actual output vocabulary size
         vocab_size = logits.size(-1)
 
+        # Flatten predictions
         flat_logits = logits.reshape(
             -1, vocab_size
         )
 
-        flat_targets = targets.reshape(-1)
-
-        # Count non-padding targets
-        valid_tokens = (
-            flat_targets != pad_id
-        ).sum().item()
-
-        if valid_tokens == 0:
-            continue
-
-        # Sum of token-level losses
+        # Sum of valid token-level losses
+        # Padding targets are ignored
         loss_sum = criterion(
             flat_logits,
             flat_targets
@@ -103,6 +139,14 @@ def train_one_epoch(
 
         # Average loss for this batch
         loss = loss_sum / valid_tokens
+
+        # Detect numerical instability
+        if not torch.isfinite(loss).item():
+
+            raise RuntimeError(
+                f"Non-finite training loss detected "
+                f"for {model_type}."
+            )
 
         # Backpropagation
         loss.backward()
@@ -112,7 +156,8 @@ def train_one_epoch(
 
             torch.nn.utils.clip_grad_norm_(
                 model.parameters(),
-                max_norm=grad_clip
+                max_norm=grad_clip,
+                error_if_nonfinite=True
             )
 
         # Update parameters
@@ -121,6 +166,12 @@ def train_one_epoch(
         # Accumulate token-level loss
         total_loss += loss_sum.item()
         total_tokens += valid_tokens
+
+        # Release references to large tensors
+        del logits
+        del flat_logits
+        del loss
+        del loss_sum
 
     if total_tokens == 0:
 
@@ -132,11 +183,15 @@ def train_one_epoch(
 
     return {
         "loss": average_loss,
+
         "perplexity": calculate_perplexity(
             average_loss
         ),
+
         "tokens": total_tokens
     }
+
+
 # ==========================================
 # Evaluate model
 # ==========================================
@@ -149,6 +204,8 @@ def evaluate_model(
     model_type,
     pad_id
 ):
+
+    validate_criterion(criterion, pad_id)
 
     model.eval()
 
@@ -165,6 +222,17 @@ def evaluate_model(
             inputs = inputs.to(device)
             targets = targets.to(device)
 
+            flat_targets = targets.reshape(-1)
+
+            # Identify valid prediction positions
+            valid_mask = flat_targets != pad_id
+
+            valid_tokens = valid_mask.sum().item()
+
+            if valid_tokens == 0:
+                continue
+
+            # Forward propagation
             logits = get_logits(
                 model,
                 inputs,
@@ -177,51 +245,64 @@ def evaluate_model(
                 -1, vocab_size
             )
 
-            flat_targets = targets.reshape(-1)
-
-            # Ignore padding positions
-            valid_mask = flat_targets != pad_id
-
-            valid_tokens = valid_mask.sum().item()
-
-            if valid_tokens == 0:
-                continue
-
-            # Calculate total loss
+            # Calculate summed cross-entropy loss
             loss_sum = criterion(
                 flat_logits,
                 flat_targets
             )
 
+            if not torch.isfinite(loss_sum).item():
+
+                raise RuntimeError(
+                    f"Non-finite evaluation loss detected "
+                    f"for {model_type}."
+                )
+
             total_loss += loss_sum.item()
             total_tokens += valid_tokens
 
-            # Keep only valid prediction positions
-            valid_logits = flat_logits[valid_mask]
-
-            valid_targets = flat_targets[valid_mask]
-
+            # ======================================
             # Top-1 accuracy
-            top1_predictions = valid_logits.argmax(
+            # ======================================
+
+            top1_predictions = flat_logits.argmax(
                 dim=-1
             )
 
+            top1_matches = (
+                top1_predictions == flat_targets
+            )
+
             correct_top1 += (
-                top1_predictions == valid_targets
+                top1_matches & valid_mask
             ).sum().item()
 
+            # ======================================
             # Top-5 accuracy
+            # ======================================
+
             k = min(5, vocab_size)
 
-            top5_predictions = valid_logits.topk(
+            top5_predictions = flat_logits.topk(
                 k=k,
                 dim=-1
             ).indices
 
-            correct_top5 += (
+            top5_matches = (
                 top5_predictions
-                == valid_targets.unsqueeze(1)
-            ).any(dim=1).sum().item()
+                == flat_targets.unsqueeze(1)
+            ).any(dim=1)
+
+            correct_top5 += (
+                top5_matches & valid_mask
+            ).sum().item()
+
+            # Release references to large tensors
+            del logits
+            del flat_logits
+            del loss_sum
+            del top1_predictions
+            del top5_predictions
 
     if total_tokens == 0:
 
@@ -248,6 +329,8 @@ def evaluate_model(
 
         "tokens": total_tokens
     }
+
+
 # ==========================================
 # Complete model training
 # ==========================================
@@ -267,13 +350,35 @@ def train_model(
     min_delta=0.0
 ):
 
+    # Validate training configuration
+    if num_epochs < 1:
+
+        raise ValueError(
+            "num_epochs must be at least 1."
+        )
+
+    if patience < 1:
+
+        raise ValueError(
+            "patience must be at least 1."
+        )
+
+    if min_delta < 0:
+
+        raise ValueError(
+            "min_delta cannot be negative."
+        )
+
     model = model.to(device)
 
+    # Adam optimizer
     optimizer = Adam(
         model.parameters(),
         lr=learning_rate
     )
 
+    # Padding is ignored even when its ID
+    # is outside the output vocabulary
     criterion = nn.CrossEntropyLoss(
         ignore_index=pad_id,
         reduction="sum"
@@ -286,6 +391,7 @@ def train_model(
         exist_ok=True
     )
 
+    # Store training history
     history = {
         "train_loss": [],
         "val_loss": [],
@@ -310,13 +416,33 @@ def train_model(
     )
 
     print("Device:", device)
+
+    print(
+        "Input vocabulary:",
+        model.vocab_size
+    )
+
+    print(
+        "Output vocabulary:",
+        getattr(
+            model,
+            "output_vocab_size",
+            model.vocab_size
+        )
+    )
+
+    print("Padding ID:", pad_id)
+
     print("-" * 60)
 
     for epoch in range(1, num_epochs + 1):
 
         epoch_start = time.perf_counter()
 
+        # ======================================
         # Training
+        # ======================================
+
         train_metrics = train_one_epoch(
             model=model,
             dataloader=train_loader,
@@ -328,7 +454,10 @@ def train_model(
             grad_clip=grad_clip
         )
 
+        # ======================================
         # Validation
+        # ======================================
+
         val_metrics = evaluate_model(
             model=model,
             dataloader=val_loader,
@@ -342,7 +471,10 @@ def train_model(
             time.perf_counter() - epoch_start
         )
 
+        # ======================================
         # Store training history
+        # ======================================
+
         history["train_loss"].append(
             train_metrics["loss"]
         )
@@ -367,7 +499,9 @@ def train_model(
             val_metrics["top5_accuracy"]
         )
 
-        history["epoch_time"].append(epoch_time)
+        history["epoch_time"].append(
+            epoch_time
+        )
 
         print(
             f"Epoch {epoch:02d}/{num_epochs} | "
@@ -377,7 +511,10 @@ def train_model(
             f"Time: {epoch_time:.2f}s"
         )
 
-        # Check for improvement
+        # ======================================
+        # Check for validation improvement
+        # ======================================
+
         if (
             val_metrics["loss"]
             < best_val_loss - min_delta
@@ -402,7 +539,19 @@ def train_model(
 
                     "val_loss": best_val_loss,
 
-                    "model_type": model_type
+                    "model_type": model_type,
+
+                    "input_vocab_size":
+                        model.vocab_size,
+
+                    "output_vocab_size":
+                        getattr(
+                            model,
+                            "output_vocab_size",
+                            model.vocab_size
+                        ),
+
+                    "pad_id": pad_id
                 },
                 checkpoint_path
             )
@@ -430,10 +579,25 @@ def train_model(
         time.perf_counter() - training_start
     )
 
+    # ==========================================
     # Restore the best model
+    # ==========================================
+
+    if best_epoch == 0:
+
+        raise RuntimeError(
+            "Training completed without saving "
+            "a valid checkpoint."
+        )
+
+    # Optimizer is no longer needed
+    del optimizer
+
+    model.zero_grad(set_to_none=True)
+
     checkpoint = torch.load(
         checkpoint_path,
-        map_location=device,
+        map_location="cpu",
         weights_only=True
     )
 
@@ -441,7 +605,13 @@ def train_model(
         checkpoint["model_state_dict"]
     )
 
+    del checkpoint
+
     model.eval()
+
+    # ==========================================
+    # Training summary
+    # ==========================================
 
     summary = {
         "model_type": model_type,

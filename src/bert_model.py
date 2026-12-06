@@ -48,10 +48,10 @@ class BertLanguageModel(LanguageModel):
             if token not in self.special_tokens
         ]
 
-        # Convert unknown words to BERT's unknown token
+        # Support both toy and actual unknown tokens
         context = [
             self.tokenizer.unk_token
-            if token == "<unk>"
+            if token in {"<unk>", "<UNK>"}
             else token
             for token in context
         ]

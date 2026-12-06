@@ -15,17 +15,27 @@ class FFNNLanguageModel(nn.Module):
         embedding_dim=64,
         hidden_dim=128,
         context_size=3,
-        dropout=0.2
+        dropout=0.2,
+        output_vocab_size=None,
+        pad_id=None
     ):
         super().__init__()
 
         self.vocab_size = vocab_size
         self.context_size = context_size
+        self.pad_id = pad_id
+
+        self.output_vocab_size = (
+            vocab_size
+            if output_vocab_size is None
+            else output_vocab_size
+        )
 
         # Word embedding layer
         self.embedding = nn.Embedding(
-            vocab_size,
-            embedding_dim
+            num_embeddings=vocab_size,
+            embedding_dim=embedding_dim,
+            padding_idx=pad_id
         )
 
         # Hidden layer
@@ -37,10 +47,11 @@ class FFNNLanguageModel(nn.Module):
         # Dropout for regularization
         self.dropout = nn.Dropout(dropout)
 
-        # Output layer
+        # Output layer excludes padding
+        # when output_vocab_size is smaller
         self.fc2 = nn.Linear(
             hidden_dim,
-            vocab_size
+            self.output_vocab_size
         )
 
     def forward(self, x):
@@ -81,18 +92,28 @@ class RNNLanguageModel(nn.Module):
         embedding_dim=64,
         hidden_dim=128,
         num_layers=1,
-        dropout=0.2
+        dropout=0.2,
+        output_vocab_size=None,
+        pad_id=None
     ):
         super().__init__()
 
         self.vocab_size = vocab_size
         self.hidden_dim = hidden_dim
         self.num_layers = num_layers
+        self.pad_id = pad_id
+
+        self.output_vocab_size = (
+            vocab_size
+            if output_vocab_size is None
+            else output_vocab_size
+        )
 
         # Word embedding layer
         self.embedding = nn.Embedding(
-            vocab_size,
-            embedding_dim
+            num_embeddings=vocab_size,
+            embedding_dim=embedding_dim,
+            padding_idx=pad_id
         )
 
         # Recurrent layer
@@ -111,7 +132,7 @@ class RNNLanguageModel(nn.Module):
         # Vocabulary prediction layer
         self.fc = nn.Linear(
             hidden_dim,
-            vocab_size
+            self.output_vocab_size
         )
 
     def forward(self, x, hidden=None):
@@ -143,7 +164,9 @@ class RNNLanguageModel(nn.Module):
         )
 
         return probabilities, hidden
-    # ==========================================
+
+
+# ==========================================
 # 3. Long Short-Term Memory (LSTM)
 # ==========================================
 
@@ -155,18 +178,28 @@ class LSTMLanguageModel(nn.Module):
         embedding_dim=64,
         hidden_dim=128,
         num_layers=1,
-        dropout=0.2
+        dropout=0.2,
+        output_vocab_size=None,
+        pad_id=None
     ):
         super().__init__()
 
         self.vocab_size = vocab_size
         self.hidden_dim = hidden_dim
         self.num_layers = num_layers
+        self.pad_id = pad_id
+
+        self.output_vocab_size = (
+            vocab_size
+            if output_vocab_size is None
+            else output_vocab_size
+        )
 
         # Word embedding layer
         self.embedding = nn.Embedding(
-            vocab_size,
-            embedding_dim
+            num_embeddings=vocab_size,
+            embedding_dim=embedding_dim,
+            padding_idx=pad_id
         )
 
         # LSTM recurrent layer
@@ -184,7 +217,7 @@ class LSTMLanguageModel(nn.Module):
         # Vocabulary prediction layer
         self.fc = nn.Linear(
             hidden_dim,
-            vocab_size
+            self.output_vocab_size
         )
 
     def forward(self, x, hidden=None):
@@ -216,4 +249,3 @@ class LSTMLanguageModel(nn.Module):
         )
 
         return probabilities, hidden
-    

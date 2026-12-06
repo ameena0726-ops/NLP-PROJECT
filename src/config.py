@@ -3,10 +3,21 @@ from pathlib import Path
 # Project paths
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-DATA_DIR = ROOT_DIR / "data"
+DATA_DIR = ROOT_DIR / "dataset"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
+
 CHECKPOINT_DIR = ROOT_DIR / "checkpoints"
 RESULTS_DIR = ROOT_DIR / "results"
 PLOTS_DIR = ROOT_DIR / "plots"
+
+# Processed dataset files
+TRAIN_FILE = PROCESSED_DATA_DIR / "train.txt"
+VAL_FILE = PROCESSED_DATA_DIR / "validation.txt"
+TEST_FILE = PROCESSED_DATA_DIR / "test.txt"
+
+VOCAB_FILE = PROCESSED_DATA_DIR / "vocabulary.json"
+TOKENIZED_DATA_FILE = PROCESSED_DATA_DIR / "tokenized_data.json"
+ABLATION_DATA_FILE = PROCESSED_DATA_DIR / "ablation_data.json"
 
 # Dataset configuration
 DATASET_NAME = "Salesforce/wikitext"
@@ -18,11 +29,11 @@ TRAIN_RATIO = 0.8
 VAL_RATIO = 0.1
 TEST_RATIO = 0.1
 
-# Proposed vocabulary configuration
-MIN_FREQ = 5
+# Vocabulary configuration
+MIN_FREQ = 2
 
 PAD_TOKEN = "<pad>"
-UNK_TOKEN = "<unk>"
+UNK_TOKEN = "<UNK>"
 SOS_TOKEN = "<s>"
 EOS_TOKEN = "</s>"
 

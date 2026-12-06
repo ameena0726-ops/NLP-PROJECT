@@ -1,17 +1,26 @@
-import math
+import heapq
 
+
+# ==========================================
+# Top-k predictions
+# ==========================================
 
 def get_top_k_predictions(probabilities, k=5):
     """
-    Return the k words with the highest probabilities.
+    Return the k words with the highest probabilities
+    without sorting the entire vocabulary.
     """
 
-    return sorted(
+    return heapq.nlargest(
+        k,
         probabilities.items(),
-        key=lambda item: item[1],
-        reverse=True
-    )[:k]
+        key=lambda item: item[1]
+    )
 
+
+# ==========================================
+# Shared last-word prediction evaluation
+# ==========================================
 
 def evaluate_last_word(model, examples):
     """
@@ -101,7 +110,17 @@ def evaluate_last_word(model, examples):
 
         "predictions": predictions
     }
+
+
+# ==========================================
+# Single WordPiece validation
+# ==========================================
+
 def is_single_wordpiece(word, tokenizer):
+    """
+    Check whether a word can be represented
+    by exactly one valid BERT WordPiece token.
+    """
 
     token_ids = tokenizer.encode(
         word,
@@ -113,6 +132,7 @@ def is_single_wordpiece(word, tokenizer):
 
     token_id = token_ids[0]
 
+    # Exclude BERT special tokens
     if token_id in tokenizer.all_special_ids:
         return False
 
@@ -120,17 +140,32 @@ def is_single_wordpiece(word, tokenizer):
         token_id
     )
 
+    # Exclude subword continuation tokens
     if token.startswith("##"):
         return False
 
     return token == word
 
 
+# ==========================================
+# Shared evaluation dataset filtering
+# ==========================================
+
 def filter_shared_examples(
     examples,
     vocab,
     tokenizer
 ):
+    """
+    Retain examples whose target word:
+
+    1. Exists in the shared word-level vocabulary.
+    2. Is not a special token.
+    3. Can be represented by one BERT WordPiece.
+
+    This ensures fair last-word prediction
+    comparisons across language models.
+    """
 
     filtered_examples = []
 
@@ -141,17 +176,20 @@ def filter_shared_examples(
         "retained_examples": 0
     }
 
+    # Support both toy and actual vocabularies
     special_tokens = {
         "<s>",
         "</s>",
         "<pad>",
-        "<unk>"
+        "<unk>",
+        "<UNK>"
     }
 
     for example in examples:
 
         target = example["target"]
 
+        # Exclude unknown and special tokens
         if (
             target not in vocab
             or target in special_tokens
@@ -161,6 +199,7 @@ def filter_shared_examples(
 
             continue
 
+        # Exclude targets requiring multiple WordPieces
         if not is_single_wordpiece(
             target,
             tokenizer
