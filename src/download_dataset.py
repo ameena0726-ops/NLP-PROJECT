@@ -1,19 +1,32 @@
+
 from datasets import load_dataset
+import nltk
+from nltk.tokenize import sent_tokenize
 
-# Download WikiText-2
-dataset = load_dataset("Salesforce/wikitext",
-    "wikitext-2-raw-v1") 
+nltk.download("punkt")
+nltk.download("punkt_tab")
 
-# Display dataset information
-print(dataset)
+dataset = load_dataset(
+    "Salesforce/wikitext",
+    "wikitext-2-raw-v1"
+)
 
-# Count non-empty lines in each split
+total_sentences = 0
+
 for split in dataset:
-    lines = [
-        line for line in dataset[split]["text"]
-        if line.strip()
-    ]
+    sentences = []
+
+    for line in dataset[split]["text"]:
+        line = line.strip()
+
+        if not line or line.startswith("="):
+            continue
+
+        sentences.extend(sent_tokenize(line))
 
     print(f"\n{split.upper()}")
-    print("Non-empty lines:", len(lines))
-    print("First 5 lines:", lines[:5])
+    print("Total sentences:", len(sentences))
+
+    total_sentences += len(sentences)
+
+print("\nTOTAL SENTENCES:", total_sentences)

@@ -78,3 +78,7 @@ typing_extensions==4.16.0
 tzdata==2026.6
 wcwidth==0.9.6
 xxhash==4.1.0
+
+nltk
+matplotlib
+scikit-learn
