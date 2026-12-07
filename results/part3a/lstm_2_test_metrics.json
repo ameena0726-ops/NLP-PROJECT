@@ -1,0 +1,13 @@
+{
+    "model": "LSTM_2",
+    "parameters": 7745171,
+    "best_epoch": 10,
+    "test_sentences": 9910,
+    "test_tokens": 256334,
+    "test_loss": 5.288313390093132,
+    "test_perplexity": 198.00917937369556,
+    "test_top1": 23.55949659428714,
+    "test_top5": 41.123300069440646,
+    "evaluation_time_seconds": 4.442301997999493,
+    "evaluation_tokens_per_second": 57702.965740608175
+}

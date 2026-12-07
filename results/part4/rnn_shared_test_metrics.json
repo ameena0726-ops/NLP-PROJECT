@@ -1,0 +1,9 @@
+{
+    "model": "RNN",
+    "total_examples": 8518,
+    "parameters": 7538579,
+    "top1_accuracy": 6.809110119746419,
+    "top5_accuracy": 15.027001643578306,
+    "zero_probability_rate": 0.0,
+    "evaluation_time_seconds": 8.213997628000016
+}

@@ -1,0 +1,5 @@
+model,training_percentage,training_sentences,test_perplexity,zero_probability_rate,training_time_seconds
+Best N-gram,10,7928,680.422408366311,0.0,1.036989862999917
+Best N-gram,25,19820,550.8433157508797,0.0,1.674915356999918
+Best N-gram,50,39640,466.50867499977375,0.0,3.405155665999928
+Best N-gram,100,79280,396.7858172987226,0.0,7.0363075570001

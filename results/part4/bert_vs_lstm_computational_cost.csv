@@ -1,0 +1,4 @@
+model,parameters,training_time_seconds,peak_gpu_training_memory_mib,shared_top1_accuracy,shared_top5_accuracy,fp32_parameter_storage_mib
+LSTM_1,7613075,567.103651889,763.35,7.0556,15.1327,29.041576385498047
+DistilBERT Zero-Shot,66985530,0.0,,15.3557,42.193,255.5295181274414
+DistilBERT Fine-Tuned,66985530,654.286,1461.4917,8.7227,40.2442,255.5295181274414

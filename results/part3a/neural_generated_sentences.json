@@ -1,0 +1,202 @@
+[
+    {
+        "model": "FFNN",
+        "sentence_number": 1,
+        "prompt": "the",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the mongols which jane is an overall track to its business region , and gerard for five : probably and somebody japan , she secured matt",
+        "generated_token_count": 25
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 2,
+        "prompt": "he was",
+        "temperature": 1.0,
+        "seed": 43,
+        "max_new_tokens": 25,
+        "generated_sentence": "he was the final early preclassic ( 1962 ) after ballin , and damaging episodes , kelly he `` mennea attacks across the jungle .",
+        "generated_token_count": 23
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 3,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 44,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city passed and pompey to download with the plan to tour \u2014 to guard after reinforcements and scout transport secondary campbell of vespasian including the women",
+        "generated_token_count": 25
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 4,
+        "prompt": "in the",
+        "temperature": 1.0,
+        "seed": 45,
+        "max_new_tokens": 25,
+        "generated_sentence": "in the 2015 of area , letters , period .",
+        "generated_token_count": 8
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 5,
+        "prompt": "they were",
+        "temperature": 1.0,
+        "seed": 46,
+        "max_new_tokens": 25,
+        "generated_sentence": "they were aware and plants estimated townsend , but they ( 164 mi ) by the term `` returned to celebrate forest 's events .",
+        "generated_token_count": 23
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 1,
+        "prompt": "the",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the mongols which worked as an confederacy .",
+        "generated_token_count": 7
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 2,
+        "prompt": "he was",
+        "temperature": 1.0,
+        "seed": 43,
+        "max_new_tokens": 25,
+        "generated_sentence": "he was the final record until the 2009 shell after ballin saw a british forces to play .",
+        "generated_token_count": 16
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 3,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 44,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city contains the novel depicts the `` daydream was regarded from critical to rihanna 's titled composition `` citing secondary campbell 's art house .",
+        "generated_token_count": 24
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 4,
+        "prompt": "in the",
+        "temperature": 1.0,
+        "seed": 45,
+        "max_new_tokens": 25,
+        "generated_sentence": "in the 2015 release , his letters carefree for the a.v , which she remained in cases of the ongoing country characters who tracy .",
+        "generated_token_count": 23
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 5,
+        "prompt": "they were",
+        "temperature": 1.0,
+        "seed": 46,
+        "max_new_tokens": 25,
+        "generated_sentence": "they were aware of plants , separated , circling which ( 164 , fate , trembling of `` space and than seeing some dull among triviality ,",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 1,
+        "prompt": "the",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the argentine defeated in the meantime is not then achieved .",
+        "generated_token_count": 10
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 2,
+        "prompt": "he was",
+        "temperature": 1.0,
+        "seed": 43,
+        "max_new_tokens": 25,
+        "generated_sentence": "he was the final record until the 2009 shell after four companies of the episodes , including he commanded with attacks across the jungle .",
+        "generated_token_count": 23
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 3,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 44,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city passed up to the island 's population plan to omaha \u2014 to guard an offensive since blacks citing secondary campbell sponsored vespasian and malcolm women",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 4,
+        "prompt": "in the",
+        "temperature": 1.0,
+        "seed": 45,
+        "max_new_tokens": 25,
+        "generated_sentence": "in the 2015 hall of fame , he appears as `` awful in my `` . ``",
+        "generated_token_count": 15
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 5,
+        "prompt": "they were",
+        "temperature": 1.0,
+        "seed": 46,
+        "max_new_tokens": 25,
+        "generated_sentence": "they were aware and committed greater complete than circling new years after event the independence of 35 and 18 , 000 visitors and sunk among a fatal",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 1,
+        "prompt": "the",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the mongols defeated in small defense in the region between 1829 .",
+        "generated_token_count": 11
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 2,
+        "prompt": "he was",
+        "temperature": 1.0,
+        "seed": 43,
+        "max_new_tokens": 25,
+        "generated_sentence": "he was the final early in third place in the days leading to the investigative music protests .",
+        "generated_token_count": 16
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 3,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 44,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city passed up to the northeastern pacific ocean plan to romani \u2014 to guard an offensive but usually ordered into concrete hudaydah .",
+        "generated_token_count": 22
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 4,
+        "prompt": "in the",
+        "temperature": 1.0,
+        "seed": 45,
+        "max_new_tokens": 25,
+        "generated_sentence": "in the 2015 opening area , a carefree period was amalgamated , which faced command - down threat containing two circuits ( 51 .",
+        "generated_token_count": 22
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 5,
+        "prompt": "they were",
+        "temperature": 1.0,
+        "seed": 46,
+        "max_new_tokens": 25,
+        "generated_sentence": "they were aware of plants , separated , but margaret ( 164 , 000 long tons ) and 18 billion ( 185 mm ) among a kitsune",
+        "generated_token_count": 25
+    }
+]

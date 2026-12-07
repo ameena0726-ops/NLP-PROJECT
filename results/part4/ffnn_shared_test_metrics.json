@@ -1,0 +1,9 @@
+{
+    "model": "FFNN",
+    "total_examples": 8518,
+    "parameters": 7538451,
+    "top1_accuracy": 3.3928152148391644,
+    "top5_accuracy": 7.924395397980747,
+    "zero_probability_rate": 0.0,
+    "evaluation_time_seconds": 3.489712516000054
+}

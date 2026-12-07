@@ -1,0 +1,122 @@
+[
+    {
+        "model": "FFNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 0.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city was not in the first season .",
+        "generated_token_count": 7
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is an overall track to its business region , and gerard for five : probably and somebody japan , she secured matt",
+        "generated_token_count": 25
+    },
+    {
+        "model": "FFNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is lanre probe track mary jet .",
+        "generated_token_count": 10
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 0.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city is a major pest .",
+        "generated_token_count": 5
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is an influence of mary 's business .",
+        "generated_token_count": 11
+    },
+    {
+        "model": "RNN",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is lanre chemotherapy ( mary jet .",
+        "generated_token_count": 10
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 0.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city was also used as an artist of the city of the city and the second half of the first time since the first time .",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which in small european village .",
+        "generated_token_count": 7
+    },
+    {
+        "model": "LSTM_1",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is lanre chemotherapy .",
+        "generated_token_count": 7
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 0.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city was built in the netherlands , where the storm was used to be the second five - lane battleships in the north of the area",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.0,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which in the meantime , where mary achieved his range , and gerard for five : 1919 and wrapped on 17 january 1991 .",
+        "generated_token_count": 25
+    },
+    {
+        "model": "LSTM_2",
+        "sentence_number": 1,
+        "prompt": "the city",
+        "temperature": 1.5,
+        "seed": 42,
+        "max_new_tokens": 25,
+        "generated_sentence": "the city begins which jane is lanre notes to susanna recommended .",
+        "generated_token_count": 10
+    }
+]

@@ -1,0 +1,14 @@
+{
+    "model": "DistilBERT Fine-Tuned test",
+    "total_examples": 8518,
+    "top1_correct_count": 743,
+    "top5_correct_count": 3428,
+    "top1_accuracy": 8.722704860295844,
+    "top5_accuracy": 40.24418877670814,
+    "evaluation_time_seconds": 24.862231761999283,
+    "examples_per_second": 342.6080201303308,
+    "peak_allocated_memory_mib": 647.271484375,
+    "peak_reserved_memory_mib": 798.0,
+    "batch_size": 8,
+    "max_length": 64
+}

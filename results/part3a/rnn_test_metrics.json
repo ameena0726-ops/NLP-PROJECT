@@ -1,0 +1,13 @@
+{
+    "model": "RNN",
+    "parameters": 7538579,
+    "best_epoch": 10,
+    "test_sentences": 9910,
+    "test_tokens": 256334,
+    "test_loss": 5.306062956607182,
+    "test_perplexity": 201.55513294807983,
+    "test_top1": 22.94506386199256,
+    "test_top5": 40.806525860791,
+    "evaluation_time_seconds": 4.271497651000573,
+    "evaluation_tokens_per_second": 60010.333832199416
+}

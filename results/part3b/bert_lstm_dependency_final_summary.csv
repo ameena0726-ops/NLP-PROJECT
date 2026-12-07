@@ -1,0 +1,4 @@
+model,overall_accuracy,short_range_accuracy,long_range_accuracy,maximum_distance_accuracy,minimum_accuracy,total_examples
+DistilBERT Fine-Tuned,96.11111111111111,100.0,94.16666666666667,100.0,75.0,180
+DistilBERT Zero-Shot,88.88888888888889,100.0,83.33333333333333,100.0,50.0,180
+LSTM_1,53.333333333333336,51.666666666666664,54.166666666666664,50.0,50.0,180

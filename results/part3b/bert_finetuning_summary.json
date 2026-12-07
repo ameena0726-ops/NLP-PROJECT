@@ -1,0 +1,28 @@
+{
+    "configuration": {
+        "model": "distilbert-base-uncased",
+        "batch_size": 32,
+        "learning_rate": 2e-05,
+        "max_length": 64,
+        "mlm_probability": 0.15,
+        "seed": 42,
+        "epochs": 3,
+        "patience": 2,
+        "use_amp": true,
+        "optimized_loss": true,
+        "weight_decay": 0.01,
+        "grad_clip": 1.0,
+        "torch_version": "2.14.1+cu130",
+        "train_fingerprint": "6f74a0142753d0574edf2a51706522799d4746c3e21f0b93b838f17b88115b13",
+        "validation_fingerprint": "2475b94584c35cdc18680a4bf9b5d7918f0a5a9f1cdb3c41eb3933c23de15e78"
+    },
+    "parameters": 66985530,
+    "best_epoch": 3,
+    "best_validation_loss": 2.0822880338583807,
+    "epochs_completed": 3,
+    "training_time_seconds": 654.286022691002,
+    "early_stopped": false,
+    "checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3b/final_training/best.pt",
+    "peak_allocated_memory_mib": 1461.49169921875,
+    "peak_reserved_memory_mib": 1598.0
+}

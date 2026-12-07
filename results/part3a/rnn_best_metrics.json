@@ -1,0 +1,15 @@
+{
+    "model": "RNN",
+    "parameters": 7538579,
+    "best_epoch": 10,
+    "epochs_completed": 10,
+    "training_loss": 4.9489811770354475,
+    "validation_loss": 5.291592809306751,
+    "training_perplexity": 141.03120487115984,
+    "validation_perplexity": 198.65960039969394,
+    "validation_top1": 23.077826311587053,
+    "validation_top5": 40.918698041425955,
+    "training_time_seconds": 552.6709760470005,
+    "peak_gpu_allocated_mib": 760.48,
+    "early_stopped": false
+}

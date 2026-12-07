@@ -1,0 +1,12 @@
+{
+    "model": "LSTM_1",
+    "training_percentage": 25,
+    "training_sentences": 19820,
+    "parameters": 7613075,
+    "best_epoch": 9,
+    "epochs_completed": 10,
+    "validation_perplexity": 332.9097722622253,
+    "test_perplexity": 341.21105282959564,
+    "test_loss": 5.832501209083459,
+    "training_time_seconds": 155.29098454600012
+}
