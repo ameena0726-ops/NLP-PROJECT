@@ -1,0 +1,13 @@
+{
+    "model": "FFNN",
+    "parameters": 7538451,
+    "best_epoch": 3,
+    "test_sentences": 9910,
+    "test_tokens": 256334,
+    "test_loss": 5.690777199346117,
+    "test_perplexity": 296.1236783577393,
+    "test_top1": 19.70358984762068,
+    "test_top5": 36.86323312553153,
+    "evaluation_time_seconds": 6.207869189999656,
+    "evaluation_tokens_per_second": 41291.785015852474
+}

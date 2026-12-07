@@ -1,0 +1,15 @@
+{
+    "model": "LSTM_1",
+    "parameters": 7613075,
+    "best_epoch": 9,
+    "epochs_completed": 10,
+    "training_loss": 4.884641116817449,
+    "validation_loss": 5.221882514272172,
+    "training_perplexity": 132.24299702937213,
+    "validation_perplexity": 185.28265320776055,
+    "validation_top1": 24.061810154525386,
+    "validation_top5": 41.94260485651214,
+    "training_time_seconds": 567.103651889,
+    "peak_gpu_allocated_mib": 763.35,
+    "early_stopped": false
+}

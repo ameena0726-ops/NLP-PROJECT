@@ -1,0 +1,21 @@
+{
+    "model": "LSTM_1",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "precision": "float32",
+    "batch_size": 128,
+    "max_tokens": 4096,
+    "parameters": 7613075,
+    "repeats": 3,
+    "train_tokens": 6772,
+    "val_tokens": 3154,
+    "mean_train_seconds": 0.18486939533333194,
+    "mean_val_seconds": 0.07250582200003919,
+    "train_tokens_per_second": 36631.26602318155,
+    "val_tokens_per_second": 43499.955079445834,
+    "peak_gpu_allocated_mib": 2532.4228515625,
+    "peak_gpu_reserved_mib": 4406.0,
+    "estimated_epoch_seconds": 61.61456556591645,
+    "estimated_epoch_minutes": 1.0269094260986076,
+    "estimated_10_epochs_hours": 0.17115157101643458
+}

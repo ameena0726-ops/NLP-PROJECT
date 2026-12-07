@@ -1,0 +1,21 @@
+{
+    "model": "FFNN",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "precision": "float32",
+    "batch_size": 2048,
+    "max_tokens": null,
+    "parameters": 7538451,
+    "repeats": 3,
+    "train_tokens": 6772,
+    "val_tokens": 3154,
+    "mean_train_seconds": 0.1640073293333444,
+    "mean_val_seconds": 0.06464329533332602,
+    "train_tokens_per_second": 41290.83759565361,
+    "val_tokens_per_second": 48790.82948566819,
+    "peak_gpu_allocated_mib": 1325.72802734375,
+    "peak_gpu_reserved_mib": 1598.0,
+    "estimated_epoch_seconds": 54.68739810395704,
+    "estimated_epoch_minutes": 0.9114566350659506,
+    "estimated_10_epochs_hours": 0.15190943917765842
+}

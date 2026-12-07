@@ -1,0 +1,181 @@
+model,context,deciding_word,target,alternative_target,distance,target_probability,alternative_probability,correct,tie,log_probability_margin
+FFNN,"['<s>', 'the', 'boy']",boy,is,are,1,0.05171694979071617,0.005998316686600447,True,False,2.154306699101026
+FFNN,"['<s>', 'the', 'boys']",boys,are,is,1,0.01946944370865822,0.045987870544195175,False,False,-0.8595314306382362
+FFNN,"['<s>', 'the', 'boy', 'here']",boy,is,are,2,0.010678420774638653,0.0066558849066495895,True,False,0.4727235433551966
+FFNN,"['<s>', 'the', 'boys', 'here']",boys,are,is,2,0.014502638950943947,0.01399516686797142,True,False,0.03561858318847122
+FFNN,"['<s>', 'the', 'boy', 'near', 'home']",boy,is,are,3,0.0032044670078903437,0.0019509352277964354,True,False,0.49623691475241305
+FFNN,"['<s>', 'the', 'boys', 'near', 'home']",boys,are,is,3,0.003742699045687914,0.006531478371471167,False,False,-0.5568262934027528
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'houses']",boy,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'houses']",boys,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'old', 'houses']",boy,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'old', 'houses']",boys,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'old', 'houses', 'by', 'town']",boy,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'old', 'houses', 'by', 'town']",boys,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",boy,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",boys,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",boy,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",boys,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'boy', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",boy,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'boys', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",boys,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'girl']",girl,is,are,1,0.038370344787836075,0.006098738871514797,True,False,1.8392028826581055
+FFNN,"['<s>', 'the', 'girls']",girls,are,is,1,0.01665482297539711,0.1025489866733551,False,False,-1.8176407605033629
+FFNN,"['<s>', 'the', 'girl', 'here']",girl,is,are,2,0.00967909675091505,0.00792534276843071,True,False,0.19990301571385238
+FFNN,"['<s>', 'the', 'girls', 'here']",girls,are,is,2,0.007603772450238466,0.012891021557152271,False,False,-0.5278865665530121
+FFNN,"['<s>', 'the', 'girl', 'near', 'home']",girl,is,are,3,0.005018271971493959,0.0027210689149796963,True,False,0.6120608590986931
+FFNN,"['<s>', 'the', 'girls', 'near', 'home']",girls,are,is,3,0.00351149495691061,0.004272498190402985,False,False,-0.19615685201023592
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'houses']",girl,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'houses']",girls,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'old', 'houses']",girl,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'old', 'houses']",girls,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'old', 'houses', 'by', 'town']",girl,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'old', 'houses', 'by', 'town']",girls,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",girl,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",girls,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",girl,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",girls,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'girl', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",girl,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'girls', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",girls,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'student']",student,is,are,1,0.014882291667163372,0.00549301877617836,True,False,0.9966940548809617
+FFNN,"['<s>', 'the', 'students']",students,are,is,1,0.012443765997886658,0.04423423111438751,False,False,-1.2682791745003419
+FFNN,"['<s>', 'the', 'student', 'here']",student,is,are,2,0.014199030585587025,0.009494692087173462,True,False,0.40244077886209784
+FFNN,"['<s>', 'the', 'students', 'here']",students,are,is,2,0.013864743523299694,0.019355257973074913,False,False,-0.3336149316811601
+FFNN,"['<s>', 'the', 'student', 'near', 'home']",student,is,are,3,0.0035817264579236507,0.001889296225272119,True,False,0.6396405428390786
+FFNN,"['<s>', 'the', 'students', 'near', 'home']",students,are,is,3,0.002529948018491268,0.0037750969640910625,False,False,-0.40022731174557524
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'houses']",student,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'houses']",students,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'old', 'houses']",student,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'old', 'houses']",students,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'old', 'houses', 'by', 'town']",student,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'old', 'houses', 'by', 'town']",students,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",student,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",students,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",student,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",students,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'student', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",student,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'students', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",students,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'teacher']",teacher,is,are,1,0.044801339507102966,0.012897931039333344,True,False,1.2451711247292256
+FFNN,"['<s>', 'the', 'teachers']",teachers,are,is,1,0.022834714502096176,0.06716874241828918,False,False,-1.0789260528181783
+FFNN,"['<s>', 'the', 'teacher', 'here']",teacher,is,are,2,0.013320010155439377,0.008095094002783298,True,False,0.4980092280200834
+FFNN,"['<s>', 'the', 'teachers', 'here']",teachers,are,is,2,0.009397025220096111,0.010619576089084148,False,False,-0.1223059254922001
+FFNN,"['<s>', 'the', 'teacher', 'near', 'home']",teacher,is,are,3,0.003098531626164913,0.0025704395957291126,True,False,0.18685139709368936
+FFNN,"['<s>', 'the', 'teachers', 'near', 'home']",teachers,are,is,3,0.004510532598942518,0.004049417097121477,True,False,0.1078422953107383
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'houses']",teacher,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'houses']",teachers,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'old', 'houses']",teacher,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'old', 'houses']",teachers,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'old', 'houses', 'by', 'town']",teacher,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'old', 'houses', 'by', 'town']",teachers,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",teacher,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",teachers,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",teacher,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",teachers,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'teacher', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",teacher,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'teachers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",teachers,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'worker']",worker,is,are,1,0.0096347127109766,0.005868121050298214,True,False,0.49583799523736705
+FFNN,"['<s>', 'the', 'workers']",workers,are,is,1,0.02298372983932495,0.033840443938970566,False,False,-0.3868700861011778
+FFNN,"['<s>', 'the', 'worker', 'here']",worker,is,are,2,0.00619196891784668,0.008670492097735405,False,False,-0.3366724313121843
+FFNN,"['<s>', 'the', 'workers', 'here']",workers,are,is,2,0.004414916038513184,0.005827432963997126,False,False,-0.27758777192122963
+FFNN,"['<s>', 'the', 'worker', 'near', 'home']",worker,is,are,3,0.003585577243939042,0.0031585448887199163,True,False,0.12680803423732545
+FFNN,"['<s>', 'the', 'workers', 'near', 'home']",workers,are,is,3,0.002639005659148097,0.0023676336277276278,True,False,0.10851121491661075
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'houses']",worker,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'houses']",workers,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'old', 'houses']",worker,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'old', 'houses']",workers,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'old', 'houses', 'by', 'town']",worker,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'old', 'houses', 'by', 'town']",workers,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",worker,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",workers,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",worker,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",workers,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'worker', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",worker,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'workers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",workers,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'soldier']",soldier,is,are,1,0.031497836112976074,0.004072664305567741,True,False,2.0456214428292743
+FFNN,"['<s>', 'the', 'soldiers']",soldiers,are,is,1,0.010354988276958466,0.041931673884391785,False,False,-1.3985731185782049
+FFNN,"['<s>', 'the', 'soldier', 'here']",soldier,is,are,2,0.019058682024478912,0.007650565356016159,True,False,0.9127431992120303
+FFNN,"['<s>', 'the', 'soldiers', 'here']",soldiers,are,is,2,0.00963018648326397,0.016773978248238564,False,False,-0.5549261813593347
+FFNN,"['<s>', 'the', 'soldier', 'near', 'home']",soldier,is,are,3,0.006278660614043474,0.0038838826585561037,True,False,0.4803213412361682
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'home']",soldiers,are,is,3,0.004951069131493568,0.005569814704358578,False,False,-0.11775824724460104
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'houses']",soldier,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'houses']",soldiers,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'old', 'houses']",soldier,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'old', 'houses']",soldiers,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'old', 'houses', 'by', 'town']",soldier,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'old', 'houses', 'by', 'town']",soldiers,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",soldier,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",soldiers,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",soldier,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",soldiers,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'soldier', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",soldier,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'soldiers', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",soldiers,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'player']",player,is,are,1,0.034334830939769745,0.015455144457519054,True,False,0.7982183956984441
+FFNN,"['<s>', 'the', 'players']",players,are,is,1,0.020094390958547592,0.050157319754362106,False,False,-0.9147237416400595
+FFNN,"['<s>', 'the', 'player', 'here']",player,is,are,2,0.007944799028337002,0.009358187206089497,False,False,-0.1637340928638258
+FFNN,"['<s>', 'the', 'players', 'here']",players,are,is,2,0.010670238174498081,0.006054360419511795,True,False,0.5666796440090689
+FFNN,"['<s>', 'the', 'player', 'near', 'home']",player,is,are,3,0.004083129111677408,0.0029036167543381453,True,False,0.3409065169982721
+FFNN,"['<s>', 'the', 'players', 'near', 'home']",players,are,is,3,0.003744998248293996,0.004257937893271446,False,False,-0.1283638312490023
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'houses']",player,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'houses']",players,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'old', 'houses']",player,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'old', 'houses']",players,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'old', 'houses', 'by', 'town']",player,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'old', 'houses', 'by', 'town']",players,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",player,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",players,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",player,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",players,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'player', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",player,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'players', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",players,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'doctor']",doctor,is,are,1,0.033735472708940506,0.01646975241601467,True,False,0.7170243747449221
+FFNN,"['<s>', 'the', 'doctors']",doctors,are,is,1,0.004980043973773718,0.02290499024093151,False,False,-1.5259160801988263
+FFNN,"['<s>', 'the', 'doctor', 'here']",doctor,is,are,2,0.011816680431365967,0.011356320232152939,True,False,0.03973769157144247
+FFNN,"['<s>', 'the', 'doctors', 'here']",doctors,are,is,2,0.004588829819113016,0.006532776635140181,False,False,-0.3532070148310966
+FFNN,"['<s>', 'the', 'doctor', 'near', 'home']",doctor,is,are,3,0.00520112831145525,0.004943596664816141,True,False,0.05078244893571693
+FFNN,"['<s>', 'the', 'doctors', 'near', 'home']",doctors,are,is,3,0.004678389057517052,0.006979538127779961,False,False,-0.40002891158622056
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'houses']",doctor,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'houses']",doctors,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'old', 'houses']",doctor,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'old', 'houses']",doctors,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'old', 'houses', 'by', 'town']",doctor,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'old', 'houses', 'by', 'town']",doctors,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",doctor,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",doctors,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",doctor,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",doctors,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'doctor', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",doctor,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'doctors', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",doctors,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'child']",child,is,are,1,0.10031841695308685,0.0291887354105711,True,False,1.2345664355530128
+FFNN,"['<s>', 'the', 'children']",children,are,is,1,0.021611066535115242,0.07524522393941879,False,False,-1.2475469092934515
+FFNN,"['<s>', 'the', 'child', 'here']",child,is,are,2,0.014108381234109402,0.014771312475204468,False,False,-0.04591791891899888
+FFNN,"['<s>', 'the', 'children', 'here']",children,are,is,2,0.005545280408114195,0.012983598746359348,False,False,-0.850739736968352
+FFNN,"['<s>', 'the', 'child', 'near', 'home']",child,is,are,3,0.00433006789535284,0.0035085235722362995,True,False,0.21038790781584726
+FFNN,"['<s>', 'the', 'children', 'near', 'home']",children,are,is,3,0.0037923427298665047,0.0037432953249663115,True,False,0.013017636242016017
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'houses']",child,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'houses']",children,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'old', 'houses']",child,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'old', 'houses']",children,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'old', 'houses', 'by', 'town']",child,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'old', 'houses', 'by', 'town']",children,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",child,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",children,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",child,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",children,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'child', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",child,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'children', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",children,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257
+FFNN,"['<s>', 'the', 'man']",man,is,are,1,0.03212267905473709,0.004534658510237932,True,False,1.9578125134900364
+FFNN,"['<s>', 'the', 'men']",men,are,is,1,0.02455967292189598,0.06398892402648926,False,False,-0.9576042206187112
+FFNN,"['<s>', 'the', 'man', 'here']",man,is,are,2,0.014403514564037323,0.012751317583024502,True,False,0.12183763763919853
+FFNN,"['<s>', 'the', 'men', 'here']",men,are,is,2,0.00964419450610876,0.012871752493083477,False,False,-0.2886790524575966
+FFNN,"['<s>', 'the', 'man', 'near', 'home']",man,is,are,3,0.00571479881182313,0.005540092010051012,True,False,0.031047984162871245
+FFNN,"['<s>', 'the', 'men', 'near', 'home']",men,are,is,3,0.004602185916155577,0.004733291920274496,False,False,-0.02808953687510929
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'houses']",man,is,are,4,0.010315540246665478,0.009194585494697094,True,False,0.11503674239394357
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'houses']",men,are,is,4,0.009194585494697094,0.010315540246665478,False,False,-0.11503674239394357
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'old', 'houses']",man,is,are,5,0.009359441697597504,0.015580188482999802,False,False,-0.5096144971050105
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'old', 'houses']",men,are,is,5,0.015580188482999802,0.009359441697597504,True,False,0.5096144971050105
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'old', 'houses', 'by', 'town']",man,is,are,7,0.005614081863313913,0.0024059563875198364,True,False,0.8473305689894621
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'old', 'houses', 'by', 'town']",men,are,is,7,0.0024059563875198364,0.005614081863313913,False,False,-0.8473305689894621
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",man,is,are,10,0.007571349386125803,0.0027813396882265806,True,False,1.0014385921411746
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'town']",men,are,is,10,0.0027813396882265806,0.007571349386125803,False,False,-1.0014385921411746
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",man,is,are,14,0.02557385340332985,0.005248194560408592,True,False,1.5836863539151183
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'town']",men,are,is,14,0.005248194560408592,0.02557385340332985,False,False,-1.5836863539151183
+FFNN,"['<s>', 'the', 'man', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",man,is,are,21,0.004543163813650608,0.0018944061594083905,True,False,0.8747182275227257
+FFNN,"['<s>', 'the', 'men', 'near', 'the', 'old', 'houses', 'at', 'the', 'end', 'of', 'the', 'long', 'road', 'outside', 'the', 'small', 'village', 'by', 'the', 'river', 'in', 'england']",men,are,is,21,0.0018944061594083905,0.004543163813650608,False,False,-0.8747182275227257

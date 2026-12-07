@@ -1,0 +1,18 @@
+{
+    "environment": "Google Colab",
+    "python_version": "3.13.16",
+    "operating_system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_memory_gib": 14.56317138671875,
+    "cpu_threads": 2,
+    "seed": 42,
+    "transformers_version": "5.24.0",
+    "datasets_version": "4.8.5",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.2.3",
+    "nltk_version": "3.9.1",
+    "accelerate_version": "1.16.0"
+}

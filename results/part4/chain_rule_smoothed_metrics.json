@@ -1,0 +1,10 @@
+{
+    "test_perplexity": 29297.694658535478,
+    "test_zero_token_rate": 0.0,
+    "test_zero_sentence_rate": 0.0,
+    "model": "Chain Rule (Laplace)",
+    "smoothing_k": 1.0,
+    "training_time_seconds": 8.21133182699998,
+    "stored_contexts": 1814021,
+    "stored_transitions": 1892442
+}

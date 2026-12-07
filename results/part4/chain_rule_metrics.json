@@ -1,0 +1,15 @@
+{
+    "model": "Chain Rule",
+    "total_examples": 8518,
+    "training_time_seconds": 9.54485753199998,
+    "test_perplexity": "Infinity",
+    "test_zero_token_rate": 91.24228545569453,
+    "test_zero_sentence_rate": 98.1029263370333,
+    "shared_zero_probability_rate": 98.52077952571025,
+    "top1_accuracy": 1.0800657431321907,
+    "top5_accuracy": 1.3500821789152384,
+    "unseen_context_rate": 97.38201455740784,
+    "stored_contexts": 1814021,
+    "stored_transitions": 1892442,
+    "evaluation_time_seconds": 0.7151393359999929
+}

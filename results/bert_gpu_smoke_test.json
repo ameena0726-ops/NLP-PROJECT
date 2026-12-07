@@ -1,0 +1,28 @@
+{
+    "model": "distilbert-base-uncased",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "parameters": 66985530,
+    "train_sentences": 64,
+    "validation_sentences": 32,
+    "batch_size": 8,
+    "max_length": 64,
+    "learning_rate": 2e-05,
+    "mlm_probability": 0.15,
+    "train_metrics": {
+        "loss": 2.9278274352240454,
+        "masked_tokens": 223
+    },
+    "validation_before": {
+        "loss": 2.462904557708866,
+        "masked_tokens": 121
+    },
+    "validation_after": {
+        "loss": 2.3307682285624103,
+        "masked_tokens": 121
+    },
+    "training_time_seconds": 0.6622706919999928,
+    "peak_gpu_allocated_mib": 1363.77197265625,
+    "peak_gpu_reserved_mib": 1590.0,
+    "weights_updated": true
+}

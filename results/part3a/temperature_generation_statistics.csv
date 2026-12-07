@@ -1,0 +1,13 @@
+model,sentence_number,prompt,temperature,seed,max_new_tokens,generated_sentence,generated_token_count,total_generated_tokens,unique_generated_tokens,distinct_1,distinct_2,repetition_rate
+FFNN,1,the city,0.5,42,25,the city was not in the first season .,7,7,7,1.0,1.0,0.0
+FFNN,1,the city,1.0,42,25,"the city begins which jane is an overall track to its business region , and gerard for five : probably and somebody japan , she secured matt",25,25,23,0.92,1.0,0.07999999999999996
+FFNN,1,the city,1.5,42,25,the city begins which jane is lanre probe track mary jet .,10,10,10,1.0,1.0,0.0
+RNN,1,the city,0.5,42,25,the city is a major pest .,5,5,5,1.0,1.0,0.0
+RNN,1,the city,1.0,42,25,the city begins which jane is an influence of mary 's business .,11,11,11,1.0,1.0,0.0
+RNN,1,the city,1.5,42,25,the city begins which jane is lanre chemotherapy ( mary jet .,10,10,10,1.0,1.0,0.0
+LSTM_1,1,the city,0.5,42,25,the city was also used as an artist of the city of the city and the second half of the first time since the first time .,25,25,16,0.64,0.7916666666666666,0.36
+LSTM_1,1,the city,1.0,42,25,the city begins which in small european village .,7,7,7,1.0,1.0,0.0
+LSTM_1,1,the city,1.5,42,25,the city begins which jane is lanre chemotherapy .,7,7,7,1.0,1.0,0.0
+LSTM_2,1,the city,0.5,42,25,"the city was built in the netherlands , where the storm was used to be the second five - lane battleships in the north of the area",25,25,19,0.76,0.9583333333333334,0.24
+LSTM_2,1,the city,1.0,42,25,"the city begins which in the meantime , where mary achieved his range , and gerard for five : 1919 and wrapped on 17 january 1991 .",25,25,23,0.92,1.0,0.07999999999999996
+LSTM_2,1,the city,1.5,42,25,the city begins which jane is lanre notes to susanna recommended .,10,10,10,1.0,1.0,0.0

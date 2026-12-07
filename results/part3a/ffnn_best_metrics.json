@@ -1,0 +1,15 @@
+{
+    "model": "FFNN",
+    "parameters": 7538451,
+    "best_epoch": 3,
+    "epochs_completed": 6,
+    "training_loss": 5.606827725910481,
+    "validation_loss": 5.671322294185092,
+    "training_perplexity": 272.27912253302515,
+    "validation_perplexity": 290.4182990390011,
+    "validation_top1": 19.87107228406369,
+    "validation_top5": 36.901742520313746,
+    "training_time_seconds": 408.1315500320001,
+    "peak_gpu_allocated_mib": 761.47,
+    "early_stopped": true
+}

@@ -1,0 +1,19 @@
+model,population,category,count,percentage
+Zero-Shot,All predictions,Punctuation,5406,63.465602254050246
+Zero-Shot,All predictions,Other lexical token,2930,34.397745949753464
+Zero-Shot,All predictions,Numeric token,167,1.9605541206856072
+Zero-Shot,All predictions,Subword continuation,15,0.17609767551068325
+Zero-Shot,Incorrect predictions,Punctuation,5406,74.97919556171983
+Zero-Shot,Incorrect predictions,Other lexical token,1663,23.06518723994452
+Zero-Shot,Incorrect predictions,Numeric token,126,1.7475728155339807
+Zero-Shot,Incorrect predictions,Subword continuation,15,0.20804438280166435
+Fine-Tuned,All predictions,Punctuation,6761,79.37309227518196
+Fine-Tuned,All predictions,Other lexical token,1540,18.079361352430148
+Fine-Tuned,All predictions,Numeric token,202,2.3714486968772013
+Fine-Tuned,All predictions,Subword continuation,14,0.1643578304766377
+Fine-Tuned,All predictions,Special token,1,0.011739845034045552
+Fine-Tuned,Incorrect predictions,Punctuation,6761,86.95819935691318
+Fine-Tuned,Incorrect predictions,Other lexical token,850,10.932475884244374
+Fine-Tuned,Incorrect predictions,Numeric token,149,1.9163987138263665
+Fine-Tuned,Incorrect predictions,Subword continuation,14,0.18006430868167203
+Fine-Tuned,Incorrect predictions,Special token,1,0.012861736334405145

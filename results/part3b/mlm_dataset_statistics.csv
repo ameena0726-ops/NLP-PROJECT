@@ -1,0 +1,3 @@
+split,original_sentences,mlm_sequences,chunked_sentences,empty_sentences,original_wordpiece_tokens,retained_wordpiece_tokens,token_retention_percentage
+train,79280,81089,1769,0,2159930,2159930,100.0
+validation,9910,10165,251,0,269959,269959,100.0

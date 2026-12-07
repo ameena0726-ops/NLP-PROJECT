@@ -31,7 +31,7 @@ class NGramLM:
         for sentence in sentences:
 
             # Remove existing BOS, then add padding for each order
-            tokens = sentence[1:] + [self.eos_id]
+            tokens = sentence[1:]
 
             for n in range(1, order + 1):
 

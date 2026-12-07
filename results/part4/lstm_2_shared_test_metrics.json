@@ -1,0 +1,9 @@
+{
+    "model": "LSTM_2",
+    "total_examples": 8518,
+    "parameters": 7745171,
+    "top1_accuracy": 5.482507630899272,
+    "top5_accuracy": 12.843390467245833,
+    "zero_probability_rate": 0.0,
+    "evaluation_time_seconds": 15.095168150000063
+}

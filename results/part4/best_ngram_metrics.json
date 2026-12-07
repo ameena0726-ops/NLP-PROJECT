@@ -1,0 +1,16 @@
+{
+    "model": "Best N-gram",
+    "total_examples": 8518,
+    "top1_accuracy": 1.4205212491195116,
+    "top5_accuracy": 3.721530875792439,
+    "shared_zero_probability_rate": 0.0,
+    "evaluation_time_seconds": 158.83395759899986,
+    "stored_ngram_entries": 650574,
+    "stored_context_entries": 38931,
+    "order": 2,
+    "smoothing_k": 0.01,
+    "interpolation": true,
+    "training_time_seconds": 7.0363075570001,
+    "test_perplexity": 396.7858172987226,
+    "test_zero_probability_rate": 0.0
+}

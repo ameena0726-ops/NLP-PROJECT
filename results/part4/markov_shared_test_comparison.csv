@@ -1,0 +1,4 @@
+model,ngram_order,smoothing_k,total_examples,top1_accuracy,top5_accuracy,shared_zero_probability_rate,evaluation_time_seconds
+Markov Order 1,2,1.0,8518,4.602019253345856,12.326837285747828,0.0,308.739130608
+Markov Order 2,3,1.0,8518,11.246771542615637,19.863817797605073,0.0,876.347726636
+Markov Order 3,4,1.0,8518,9.802770603428035,13.700399154731159,0.0,1040.7882548809998

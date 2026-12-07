@@ -1,0 +1,3 @@
+split,sentences,minimum_length,maximum_length,mean_length,median_length,sentences_exceeding_limit,percentage_exceeding_limit,tokens_lost_if_truncated
+train,79280,3,269,29.244323915237135,27.0,1769,2.231331987891019,24932
+validation,9910,3,152,29.241069626639757,27.0,251,2.532795156407669,3158

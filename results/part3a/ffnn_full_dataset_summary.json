@@ -1,0 +1,19 @@
+{
+    "run_name": "ffnn_full_dataset",
+    "model_type": "ffnn",
+    "parameters": 7538451,
+    "best_epoch": 3,
+    "best_val_loss": 5.671322294185092,
+    "best_val_perplexity": 290.4182990390011,
+    "epochs_completed": 6,
+    "training_time_seconds": 408.1315500320001,
+    "early_stopped": true,
+    "checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/ffnn_full_dataset_best.pt",
+    "latest_checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/ffnn_full_dataset_latest.pt",
+    "model_name": "FFNN",
+    "training_sentences": 79280,
+    "validation_sentences": 9910,
+    "batch_size": 1024,
+    "max_tokens": null,
+    "gpu": "Tesla T4"
+}

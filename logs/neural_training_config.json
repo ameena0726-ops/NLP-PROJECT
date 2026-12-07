@@ -1,0 +1,31 @@
+{
+    "seed": 42,
+    "embedding_dim": 64,
+    "hidden_dim": 128,
+    "context_size": 3,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "num_epochs": 10,
+    "patience": 3,
+    "grad_clip": 1.0,
+    "precision": "float32",
+    "device": "cuda",
+    "model_configurations": {
+        "FFNN": {
+            "batch_size": 1024,
+            "max_tokens": null
+        },
+        "RNN": {
+            "batch_size": 32,
+            "max_tokens": 1024
+        },
+        "LSTM_1": {
+            "batch_size": 32,
+            "max_tokens": 1024
+        },
+        "LSTM_2": {
+            "batch_size": 32,
+            "max_tokens": 1024
+        }
+    }
+}

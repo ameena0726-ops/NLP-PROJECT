@@ -1,0 +1,19 @@
+{
+    "run_name": "rnn_full_dataset",
+    "model_type": "rnn",
+    "parameters": 7538579,
+    "best_epoch": 10,
+    "best_val_loss": 5.291592809306751,
+    "best_val_perplexity": 198.65960039969394,
+    "epochs_completed": 10,
+    "training_time_seconds": 552.6709760470005,
+    "early_stopped": false,
+    "checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/rnn_full_dataset_best.pt",
+    "latest_checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/rnn_full_dataset_latest.pt",
+    "model_name": "RNN",
+    "training_sentences": 79280,
+    "validation_sentences": 9910,
+    "batch_size": 32,
+    "max_tokens": 1024,
+    "gpu": "Tesla T4"
+}

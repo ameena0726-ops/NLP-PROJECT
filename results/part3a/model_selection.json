@@ -1,0 +1,8 @@
+{
+    "selection_metric": "validation_cross_entropy",
+    "best_lstm": "LSTM_1",
+    "best_neural_model": "LSTM_1",
+    "best_lstm_validation_perplexity": 185.28265320776055,
+    "best_lstm_epoch": 9,
+    "test_set_used_for_selection": false
+}

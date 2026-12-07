@@ -1,0 +1,14 @@
+{
+    "model": "DistilBERT Zero-Shot Validation",
+    "total_examples": 8495,
+    "top1_correct_count": 1352,
+    "top5_correct_count": 3590,
+    "top1_accuracy": 15.915244261330194,
+    "top5_accuracy": 42.26015303119482,
+    "evaluation_time_seconds": 26.253460528000005,
+    "examples_per_second": 323.5763906605706,
+    "peak_allocated_memory_mib": 352.63037109375,
+    "peak_reserved_memory_mib": 436.0,
+    "batch_size": 8,
+    "max_length": 64
+}

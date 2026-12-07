@@ -1,0 +1,3 @@
+split,original_sentences,skipped_no_target,skipped_no_context,candidate_examples,total_examples,excluded_oov,excluded_wordpiece,retained_examples,retention_rate
+validation,9910,14,66,9830,9830,599,736,8495,85.72149344096871
+test,9910,18,84,9808,9808,574,716,8518,85.95358224016145

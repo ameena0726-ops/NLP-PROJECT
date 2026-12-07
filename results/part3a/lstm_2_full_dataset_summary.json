@@ -1,0 +1,19 @@
+{
+    "run_name": "lstm_2_full_dataset",
+    "model_type": "lstm",
+    "parameters": 7745171,
+    "best_epoch": 10,
+    "best_val_loss": 5.261752046974448,
+    "best_val_perplexity": 192.81902351151493,
+    "epochs_completed": 10,
+    "training_time_seconds": 587.4343730740006,
+    "early_stopped": false,
+    "checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/lstm_2_full_dataset_best.pt",
+    "latest_checkpoint_path": "/content/drive/MyDrive/NLP-PROJECT/checkpoints/part3a/lstm_2_full_dataset_latest.pt",
+    "model_name": "LSTM_2",
+    "training_sentences": 79280,
+    "validation_sentences": 9910,
+    "batch_size": 32,
+    "max_tokens": 1024,
+    "gpu": "Tesla T4"
+}
