@@ -2,6 +2,7 @@ import re
 import nltk
 import pandas as pd
 import matplotlib.pyplot as plt
+import unicodedata
 
 from collections import Counter
 from nltk.tokenize import sent_tokenize, word_tokenize
@@ -44,25 +45,64 @@ for split in dataset:
         len(raw_data[split])
     )
 
-# Text cleaning function
+
+# Text cleaning and normalization function
 def clean_text(text):
-    # Remove leading and trailing spaces
-    text = text.strip()
+    # Unicode normalization
+    text = unicodedata.normalize("NFKC", text)
+
+    # Remove HTML tags
+    text = re.sub(r"<[^>]+>", " ", text)
+
+    # Remove URLs
+    text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+
+    # Remove control characters
+    text = "".join(
+        char for char in text
+        if unicodedata.category(char) != "Cc" or char in "\t\n"
+    )
 
     # Remove WikiText article headings
+    text = text.strip()
     if text.startswith("=") and text.endswith("="):
         return ""
 
     # Replace WikiText special symbols
+    text = text.replace("’", "'")
     text = text.replace("@-@", "-")
     text = text.replace("@.@", ".")
     text = text.replace("@,@", ",")
 
-    # Convert text to lowercase
+    # Convert to lowercase
     text = text.lower()
 
+    # Normalize numbers
+    text = re.sub(r"\d+", "<NUM>", text)
+
+    # Expand common English contractions
+    contractions = {
+        "can't": "cannot",
+        "won't": "will not",
+        "n't": " not",
+        "'re": " are",
+        "'ve": " have",
+        "'ll": " will",
+        "'d": " would",
+        "'m": " am",
+    }
+
+    for contraction, replacement in contractions.items():
+        text = text.replace(contraction, replacement)
+
+    # Remove emojis and other symbols
+    text = "".join(
+        char for char in text
+        if not (0x1F000 <= ord(char) <= 0x1FAFF)
+    )
+
     # Remove extra spaces
-    text = re.sub(r"\s+", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
 
     return text
 
