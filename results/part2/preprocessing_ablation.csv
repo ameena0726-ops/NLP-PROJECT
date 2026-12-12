@@ -1,0 +1,4 @@
+setting,vocabulary,test_perplexity,test_targets
+baseline,38931,2218.9415491043947,256334
+stopwords_removed,38633,5632.808031967433,162698
+porter_stemming,27722,1462.846769634567,256334

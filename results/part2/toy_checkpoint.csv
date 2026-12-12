@@ -1,0 +1,4 @@
+sentence,chain,bigram,trigram
+ali plays with bat,0.75,0.5625,0.5625
+sara plays with racket,0.25,0.0625,0.0625
+ali plays with racket,0.0,0.1875,0.1875

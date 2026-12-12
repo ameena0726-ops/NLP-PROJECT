@@ -1,0 +1,14 @@
+# Viva preparation
+- What is Chain Rule? Factor a sentence into conditional probabilities over full prefixes.
+- Why Markov? Restrict history to k words, reducing sparsity; order k equals (k+1)-gram.
+- Why infinite perplexity? One zero target probability makes total log probability negative infinity.
+- How smoothing works? Add k to counts and kV to denominator; interpolation averages orders.
+- Why split first? Avoid learning vocabulary from held-out data.
+- Why LSTM? Gates regulate memory and gradient flow; best observed PPL 189.65.
+- Why clipping? Limit exploding gradients in recurrent training.
+- Why BERT PPL N/A? Masked bidirectional objective is not a left-to-right joint probability.
+- Why fine-tuning worse? MLM loss differs from last-word accuracy; punctuation predictions increased. Cause not established.
+- Why shared filtering? BERT targets must be one WordPiece and in the word vocabulary.
+- What is the crossover? LSTM wins at 10%, the smallest tested size; exact crossover unknown.
+- What remains uncertain? Raw dataset identity, original cleaning evidence, all-token statistical top-k and exhaustive prediction verification.
+- How to reproduce? Frozen hashes, seed 42, saved subsets, Colab T4 logs and notebooks; checkpoints required for inference.

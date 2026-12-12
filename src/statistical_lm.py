@@ -124,82 +124,6 @@ class NGramLM:
         return probabilities
 
 
-# --------------------------------------------------
-# LOAD SAVED DATA
-# --------------------------------------------------
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / "dataset" / "processed"
-
-with open(DATA_DIR / "tokenized_data.json") as f:
-    data = json.load(f)
-
-with open(DATA_DIR / "vocabulary.json") as f:
-    vocabulary = json.load(f)
-
-vocab_size = len(vocabulary)
-
-# --------------------------------------------------
-# TRAIN FOUR MODELS
-# --------------------------------------------------
-
-models = {}
-
-for order in [1, 2, 3, 4]:
-
-    print(f"\nTraining {order}-gram model...")
-
-    models[order] = NGramLM(
-        sentences=data["train"],
-        vocab_size=vocab_size,
-        order=order,
-        smoothing_k=1.0
-    )
-
-    print(f"{order}-gram model trained successfully!")
-
-
-# --------------------------------------------------
-# TEST MODELS
-# --------------------------------------------------
-
-sample_sentence = data["test"][0]
-
-print("\nMODEL TESTING")
-print("-" * 45)
-
-for order, model in models.items():
-
-    score = model.log_prob(sample_sentence)
-
-    print(f"{order}-gram log probability: {score}")
-
-
-# Check next-word probability distribution
-bigram = models[2]
-
-context = sample_sentence[1:2]
-
-probabilities = bigram.next_word_probs(context)
-
-print("\nBIGRAM NEXT WORD TEST")
-print("Context:", context)
-print("Probability sum:", sum(probabilities.values()))
-
-best_words = sorted(
-    probabilities.items(),
-    key=lambda item: item[1],
-    reverse=True
-)[:5]
-
-print("Top 5 predicted token IDs:", best_words)
-
-print("\nAll four statistical models completed!")
-
-
-# --------------------------------------------------
-# PERPLEXITY AND ZERO-PROBABILITY EVALUATION
-# --------------------------------------------------
 
 def evaluate_model(model, test_sentences):
 
@@ -240,281 +164,59 @@ def evaluate_model(model, test_sentences):
 
     return perplexity, zero_rate
 
-
-print("\nPERPLEXITY AND ZERO-PROBABILITY RESULTS")
-print("-" * 55)
-
-for order, model in models.items():
-
-    perplexity, zero_rate = evaluate_model(
-        model, data["test"]
-    )
-
-    print(f"\n{order}-gram model")
-    print("Perplexity:", perplexity)
-    print("Zero-probability rate:", zero_rate, "%")
-
-
-# --------------------------------------------------
-# ADD-ONE VS ADD-K SMOOTHING EXPERIMENT
-# --------------------------------------------------
-
-print("\nADD-ONE VS ADD-K SMOOTHING")
-print("-" * 55)
-
-k_values = [1.0, 0.1, 0.01]
-
-for order in [1, 2, 3, 4]:
-
-    print(f"\n{order}-gram model")
-
-    for k in k_values:
-
-        if k == 1.0:
-            model = models[order]
-
-        else:
-            model = NGramLM(
-                sentences=data["train"],
-                vocab_size=vocab_size,
-                order=order,
-                smoothing_k=k
-            )
-
-        perplexity, zero_rate = evaluate_model(
-            model, data["test"]
-        )
-
-        print(
-            f"k={k:<5} | "
-            f"Perplexity={perplexity:.2f} | "
-            f"Zero rate={zero_rate:.2f}%"
-        )
-
-print("\nAdd-k experiment completed!")
-
-
-# --------------------------------------------------
-# INTERPOLATION EXPERIMENT
-# --------------------------------------------------
-
-print("\nINTERPOLATION EXPERIMENT")
-print("-" * 50)
-
-for order in [2, 3, 4]:
-
-    model = NGramLM(
-        sentences=data["train"],
-        vocab_size=vocab_size,
-        order=order,
-        smoothing_k=0.01,
-        interpolation=True
-    )
-
-    perplexity, zero_rate = evaluate_model(
-        model, data["test"]
-    )
-
-    print(f"\n{order}-gram interpolation model")
-    print("Perplexity:", round(perplexity, 2))
-    print("Zero-probability rate:", round(zero_rate, 2), "%")
-
-print("\nInterpolation experiment completed!")
-
-from collections import Counter, defaultdict
-
-class NGramModel:
-    def __init__(self, n, sentences, k=1.0):
-        self.n = n
-        self.k = k
-        self.ngram_counts = Counter()
-        self.context_counts = Counter()
-        self.vocabulary = set()
-
-
+class ChainRuleLM:
+    def __init__(self, sentences, vocab_size, smoothing_k=0.0):
+        self.vocab_size, self.smoothing_k = vocab_size, smoothing_k
+        self.root = [0, {}]
         for sentence in sentences:
-            tokens = ["<s>"] * (n - 1) + sentence + ["</s>"]
-            self.vocabulary.update(tokens)
-
-            for i in range(n - 1, len(tokens)):
-                ngram = tuple(tokens[i - n + 1:i + 1])
-                context = ngram[:-1]
-
-                self.ngram_counts[ngram] += 1
-                self.context_counts[context] += 1
-
-        self.vocab_size = len(self.vocabulary)
-
-    
-    def get_probability(self, word, context):
-        context = tuple(context)
-
-        # If unigram, use unigram probability
-        if self.n == 1:
-            count = self.ngram_counts[(word,)]
-            total = self.context_counts[()]
-            return (count + self.k) / (
-                total + self.k * self.vocab_size
-            )
-
-        # If context is unseen, back off to shorter context
-        if self.context_counts[context] == 0:
-            shorter_context = context[1:]
-            return self.get_probability(word, shorter_context)
-
-        ngram = context + (word,)
-        count = self.ngram_counts[ngram]
-        total = self.context_counts[context]
-
-        return (count + self.k) / (
-            total + self.k * self.vocab_size
-        )
-
+            node = self.root
+            for word in sentence[1:]:
+                child = node[1].setdefault(word, [0, {}])
+                child[0] += 1
+                node = child
+    def counts(self, context):
+        node = self.root
+        for word in context:
+            if word not in node[1]: return {}, 0
+            node = node[1][word]
+        return node[1], sum(c[0] for c in node[1].values())
+    def word_probability(self, word, context):
+        children, total = self.counts(context)
+        den = total + self.smoothing_k * self.vocab_size
+        return (children.get(word,[0])[0]+self.smoothing_k)/den if den else 0.0
+    def log_prob(self, tokens):
+        total = 0.0
+        for i in range(1,len(tokens)):
+            p = self.word_probability(tokens[i],tokens[1:i])
+            if not p: return float('-inf')
+            total += math.log(p)
+        return total
     def next_word_probs(self, context):
-        context = tuple(context[-(self.n - 1):])
+        return {i:self.word_probability(i,context) for i in range(self.vocab_size)}
 
-        probabilities = {}
+class WordModelAdapter:
+    def __init__(self, model, vocabulary):
+        self.model, self.vocabulary = model, vocabulary
+        self.unk = vocabulary['<UNK>']
+    def encode(self, tokens):
+        return [self.vocabulary.get(w,self.unk) for w in tokens]
+    def log_prob(self, tokens):
+        tokens = list(tokens)
+        if not tokens or tokens[0] != '<s>': tokens.insert(0,'<s>')
+        return self.model.log_prob(self.encode(tokens))
+    def next_word_probs(self, context):
+        ids = self.encode(context)
+        if isinstance(self.model,ChainRuleLM) and ids and ids[0]==self.vocabulary['<s>']: ids=ids[1:]
+        probs=self.model.next_word_probs(ids)
+        return {w:probs[i] for w,i in self.vocabulary.items()}
 
-        for word in self.vocabulary:
-            ngram = context + (word,)
-
-            count = self.ngram_counts[ngram]
-            context_count = self.context_counts[context]
-
-            probability = (
-                (count + self.k) /
-                (context_count + self.k * self.vocab_size)
-            )
-
-            probabilities[word] = probability
-
-        return probabilities
-
-
-# MARKOV MODEL EXPERIMENT
-print("\nMARKOV MODEL EXPERIMENT")
-print("-" * 50)
-
-# First-order Markov model (Bigram)
-markov_model = models[2]
-
-context = [1307]  # Previous word ID
-
-probabilities = markov_model.next_word_probs(context)
-
-top_predictions = sorted(
-    probabilities.items(),
-    key=lambda x: x[1],
-    reverse=True
-)[:5]
-
-print("Markov Model: First-order (Bigram)")
-print("Previous word ID:", context[0])
-print("Top 5 next-word predictions:")
-
-for word_id, probability in top_predictions:
-    print(word_id, probability)
-
-print("Markov model experiment completed!")
-
-
-import matplotlib.pyplot as plt
-from pathlib import Path
-
-# Perplexity comparison graph
-orders = ["Unigram", "Bigram", "Trigram", "4-gram"]
-perplexities = [
-    981.26,
-    501.86,
-    3176.06,
-    11847.91
-]
-
-plt.figure(figsize=(9, 5))
-plt.bar(orders, perplexities)
-plt.title("Perplexity Comparison of N-gram Models")
-plt.xlabel("N-gram Models")
-plt.ylabel("Perplexity")
-plt.tight_layout()
-
-output_dir = Path("results/plots")
-output_dir.mkdir(parents=True, exist_ok=True)
-
-plt.savefig(output_dir / "perplexity_comparison.png")
-plt.show()
-
-print("Perplexity comparison graph saved!")
-
-
-import matplotlib.pyplot as plt
-from pathlib import Path
-
-Path("results/plots").mkdir(parents=True, exist_ok=True)
-
-# Data sparsity experiment
-data_percentages = [10, 25, 50, 100]
-sparsity_ppl = [2327.78, 2078.24, 1823.19, 1530.04]
-
-plt.figure(figsize=(8, 5))
-plt.plot(data_percentages, sparsity_ppl, marker="o")
-plt.title("Effect of Training Data Size on Perplexity")
-plt.xlabel("Training Data (%)")
-plt.ylabel("Perplexity")
-plt.grid(True)
-plt.tight_layout()
-plt.savefig("results/plots/data_sparsity.png")
-plt.show()
-
-print("Data sparsity graph saved!")
-
-
-import matplotlib.pyplot as plt
-from pathlib import Path
-
-Path("results/plots").mkdir(parents=True, exist_ok=True)
-
-# Context growth experiment
-ngram_orders = ["Unigram", "Bigram", "Trigram", "4-gram"]
-context_counts = [1, 66447, 654469, 1354427]
-
-plt.figure(figsize=(9, 5))
-plt.bar(ngram_orders, context_counts)
-
-plt.title("Context Growth in N-gram Models")
-plt.xlabel("N-gram Model")
-plt.ylabel("Number of Unique Contexts")
-
-plt.tight_layout()
-plt.savefig("results/plots/context_growth.png")
-plt.show()
-
-print("Context growth graph saved!")
-
-
-import matplotlib.pyplot as plt
-from pathlib import Path
-
-Path("results/plots").mkdir(parents=True, exist_ok=True)
-
-# Top-k prediction accuracy
-accuracy_types = ["Top-1", "Top-5"]
-accuracies = [18.57, 28.33]
-
-plt.figure(figsize=(7, 5))
-plt.bar(accuracy_types, accuracies)
-
-plt.title("Top-1 vs Top-5 Prediction Accuracy")
-plt.xlabel("Prediction Metric")
-plt.ylabel("Accuracy (%)")
-plt.ylim(0, 100)
-
-plt.tight_layout()
-plt.savefig("results/plots/top_k_accuracy.png")
-plt.show()
-
-print("Top-k accuracy graph saved!")
-
-
-
-
-
+def two_step_forecast(model, start):
+    if model.order != 2 or model.smoothing_k != 0 or model.interpolation:
+        raise ValueError('Use an unsmoothed non-interpolated bigram')
+    transitions = defaultdict(dict)
+    for (a,b), count in model.ngram_counts[2].items():
+        transitions[a][b] = count/model.context_counts[2][(a,)]
+    result=Counter()
+    for middle,p in transitions.get(start,{}).items():
+        for end,q in transitions.get(middle,{}).items(): result[end]+=p*q
+    return dict(result)
