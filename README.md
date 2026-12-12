@@ -15,5 +15,50 @@ Create a Python environment and install `requirements.txt` (the supplied local e
 ## Results
 One-layer LSTM achieves test perplexity 189.65 versus 396.79 for the validation-selected interpolated bigram (52.2% reduction). Zero-shot DistilBERT achieves 15.36% top-1 and 42.19% top-5 on 8,518 shared last-word examples. Fine-tuning improves the synthetic dependency task but reduces shared last-word accuracy. BERT perplexity is not comparable.
 
+## Dataset verification
+
+The dataset is Salesforce/wikitext, configuration
+wikitext-2-raw-v1 (WikiText-2 Raw).
+
+All 99,100 sentences were reproduced from the original
+dataset using the cleaning pipeline and seed 42.
+All three splits matched the frozen dataset exactly.
+
+Verification evidence: logs/dataset_provenance.json.
+
+## Additional statistical results
+
+All 256,334 test targets were evaluated, including EOS and UNK.
+
+| Model | Top-1 | Top-5 | Unseen contexts |
+|---|---:|---:|---:|
+| Bigram | 20.32% | 37.93% | 0.00% |
+| Trigram | 19.60% | 30.44% | 19.26% |
+| 4-gram | 12.08% | 16.73% | 54.88% |
+| Chain Rule | 3.19% | 4.83% | 87.45% |
+
+Longer contexts increase sparsity. Four real test examples
+demonstrate situations where longer contexts help or hurt.
+
+All 20 stemming and lemmatization examples were verified
+against the training corpus.
+
+## Reproduce statistical experiments
+
+Run from the repository root:
+
+    python -m src.run_statistical_size
+    python -m src.statistical_topk
+
 ## Status and limitations
-Raw corpus provenance is unresolved (scripts request WikiText-2, earlier note says WikiText-103). Raw document counts and original before/after evidence cannot be verified from frozen processed files. E3 uses shared filtered last-word accuracy; full-token statistical top-k is not independently measured here. The saved best N-gram predictions have not been exhaustively cross-checked. See report and reproducibility sheet. AI assistance was used for coding, analysis and drafting; students must verify and explain the submission.
+
+The statistical top-k evaluation covers non-interpolated
+models. Ties are resolved using ascending vocabulary IDs.
+The shared BERT evaluation uses a separate filtered test set.
+
+Exact duplicate sentences across splits remain a limitation.
+The saved best interpolated N-gram predictions have not been
+exhaustively cross-checked. Neural checkpoints are not included.
+
+AI assistance was used for coding, analysis and drafting;
+students must verify and explain the submission.

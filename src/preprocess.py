@@ -19,7 +19,7 @@ nltk.download("omw-1.4")
 
 print("All libraries imported successfully!")
 
-# Load WikiText-103 Raw dataset
+# Load WikiText-2 Raw dataset
 dataset = load_dataset(
     "Salesforce/wikitext",
     "wikitext-2-raw-v1"

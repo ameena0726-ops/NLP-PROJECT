@@ -1,0 +1,5 @@
+category,sentence_index,context,actual_word,bigram_prediction,fourgram_prediction
+longer_helps,0,5 in ) vickers anti - aircraft,guns,.,guns
+longer_hurts,0,5 in ) vickers anti - aircraft guns on,the,the,!
+longer_hurts,1,"who were closely connected with <UNK> , such as set , could",be,be,!
+longer_helps,1,", such as set , could be blamed for disorder within the",world,first,world

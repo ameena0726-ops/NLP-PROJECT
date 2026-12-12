@@ -1,0 +1,31 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "configuration": "wikitext-2-raw-v1",
+  "seed": 42,
+  "raw_rows": {
+    "train": 36718,
+    "validation": 3760,
+    "test": 4358
+  },
+  "cleaned_lines": {
+    "train": 17556,
+    "validation": 1841,
+    "test": 2185
+  },
+  "original_sentence_counts": {
+    "train": 80699,
+    "validation": 8423,
+    "test": 9978
+  },
+  "final_sentence_counts": {
+    "train": 79280,
+    "validation": 9910,
+    "test": 9910
+  },
+  "exact_match": {
+    "train": true,
+    "validation": true,
+    "test": true
+  },
+  "provenance_verified": true
+}

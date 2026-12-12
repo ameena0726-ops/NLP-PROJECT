@@ -10,5 +10,13 @@
 - Why fine-tuning worse? MLM loss differs from last-word accuracy; punctuation predictions increased. Cause not established.
 - Why shared filtering? BERT targets must be one WordPiece and in the word vocabulary.
 - What is the crossover? LSTM wins at 10%, the smallest tested size; exact crossover unknown.
-- What remains uncertain? Raw dataset identity, original cleaning evidence, all-token statistical top-k and exhaustive prediction verification.
+- What remains uncertain? Exhaustive verification of saved interpolated N-gram predictions and checkpoint-based neural reproduction.
 - How to reproduce? Frozen hashes, seed 42, saved subsets, Colab T4 logs and notebooks; checkpoints required for inference.
+
+- Which dataset? WikiText-2 Raw, verified by exact split reproduction.
+- How many sentences? 99,100, split into 79,280/9,910/9,910.
+- Best non-interpolated statistical model? Bigram, with 20.32% top-1 and 37.93% top-5 accuracy.
+- Why do longer contexts perform worse? They encounter more unseen contexts.
+- Why are smoothed and unsmoothed accuracies identical? Add-one smoothing preserves rankings under identical tie-breaking.
+- Stemming versus lemmatization? Stemming removes affixes; lemmatization returns dictionary forms using grammatical information.
+- Does stemming always improve models? No. Different token representations limit direct perplexity comparisons.
